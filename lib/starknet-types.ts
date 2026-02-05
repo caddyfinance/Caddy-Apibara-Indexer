@@ -1,10 +1,15 @@
 // lib/types.ts
+
+// Global chain types
+export type Chain = 'starknet' | 'monad' | 'arbitrum';
+
 export interface UserDeposit {
     amount: string;
     cycleId: string;
     transactionHash: string;
     blockNumber: string;
     timestamp: Date;
+    chain: Chain;
   }
   
   export interface UserWithdrawal {
@@ -12,6 +17,7 @@ export interface UserDeposit {
     transactionHash: string;
     blockNumber: string;
     timestamp: Date;
+    chain: Chain;
   }
 
   export interface UserYieldWithdrawal {
@@ -20,7 +26,8 @@ export interface UserDeposit {
     transactionHash: string;
     blockNumber: string;
     timestamp: Date;
-  }
+    chain: Chain;
+}
   
   export interface User {
     _id?: string;
@@ -31,6 +38,7 @@ export interface UserDeposit {
     totalYieldWithdrawn: string;
     createdAt: Date;
     lastActivity: Date;
+    chain: Chain;
   }
   
   export interface Cycle {
@@ -48,6 +56,7 @@ export interface UserDeposit {
     createdAt: Date;
     totalYield?: string;
     treasuryFee?: string;
+    chain: Chain;
   }
   
   export interface RawEvent {
@@ -59,4 +68,31 @@ export interface UserDeposit {
     status: string; // transaction status
     address: string; // event address
     timestamp: Date;
+    chain: Chain;
+  }
+
+  // EVM specific types for additional fields
+  export interface EVMUserDeposit extends UserDeposit {
+    usdcBorrowed?: string;
+    cycleEndTime?: string;
+    depositIndex?: string;
+  }
+
+  export interface EVMUserWithdrawal extends UserWithdrawal {
+    depositIndex: string;
+  }
+
+  export interface EVMCollateralWithdrawal {
+    depositIndex: string;
+    wbtcAmount: string;
+    transactionHash: string;
+    blockNumber: string;
+    timestamp: Date;
+    chain: Chain;
+  }
+
+  export interface EVMUser extends Omit<User, 'deposits' | 'withdrawalRequests'> {
+    deposits: EVMUserDeposit[];
+    withdrawalRequests: EVMUserWithdrawal[];
+    collateralWithdrawals: EVMCollateralWithdrawal[];
   }

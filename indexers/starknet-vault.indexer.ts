@@ -11,6 +11,7 @@ import { EventHandlers } from "../lib/event-handler";
 
 // const CONTRACT_ADDRESS = process.env["CONTRACT_ADDRESS"] ?? "0x023e196de270a0eceb13758a1c53c0b2865547fb66e71c4baa161d116662fa43";
 const CONTRACT_ADDRESS = process.env["CONTRACT_ADDRESS"] ?? "0x015630e959b03b07442e4bf6d078d3915fac58866e003c8153f2c2caa2c1cfc2";
+
 export default function (runtimeConfig: ApibaraRuntimeConfig) {
   const { streamUrl, startingBlock, dbName} = runtimeConfig["starknetVault"];
   const { connectionString } = runtimeConfig;
@@ -58,13 +59,13 @@ export default function (runtimeConfig: ApibaraRuntimeConfig) {
       mongoStorage({
         client: mongodb,
         dbName: dbName,
-        collections: ["cycles", "users", "deposits", "withdrawalRequests", "yieldWithdrawals"],
+        collections: ["cycles", "users", "deposits", "withdrawalRequests", "yieldWithdrawals", "collateralWithdrawals"],
       }),
     ],
     async transform({ endCursor, finality, block }) {
       const logger = useLogger();
       const db = new VaultDatabase(mongodb.db(dbName));
-      const handlers = new EventHandlers(db);
+      const handlers = new EventHandlers(db, 'starknet');
       logger.info("DB initialized");
       logger.info(
         "Transforming block | orderKey: ",
@@ -81,7 +82,7 @@ export default function (runtimeConfig: ApibaraRuntimeConfig) {
         const blockNumber = block.header?.blockNumber;
 
         if (event.keys.includes(getSelector("Deposited"))) {
-          const [user, amount, unknown, cycle_id] = data;
+          const [user, amount, cycle_id] = data;
           await handlers.handleDeposit(
             user,
             amount,

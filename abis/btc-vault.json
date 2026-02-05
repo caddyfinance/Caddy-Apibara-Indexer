@@ -1,1009 +1,2273 @@
 [
-  {
-    "name": "BitcoinVault",
-    "type": "impl",
-    "interface_name": "caddy_finance_contracts::interface::bitcoin_vault_interface::IBitcoinVault"
-  },
-  {
-    "name": "core::integer::u256",
-    "type": "struct",
-    "members": [
-      {
-        "name": "low",
-        "type": "core::integer::u128"
-      },
-      {
-        "name": "high",
-        "type": "core::integer::u128"
-      }
-    ]
-  },
-  {
-    "name": "core::bool",
-    "type": "enum",
-    "variants": [
-      {
-        "name": "False",
-        "type": "()"
-      },
-      {
-        "name": "True",
-        "type": "()"
-      }
-    ]
-  },
-  {
-    "name": "caddy_finance_contracts::interface::bitcoin_vault_interface::IBitcoinVault",
-    "type": "interface",
-    "items": [
-      {
-        "name": "start_cycle",
-        "type": "function",
-        "inputs": [],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "end_cycle",
-        "type": "function",
-        "inputs": [],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "deposit_collateral",
-        "type": "function",
+    {
+        "type": "impl",
+        "name": "BitcoinVaultCore",
+        "interface_name": "caddy_finance_contracts::interfaces::bitcoin_vault_core_interface::IBitcoinVaultCore"
+    },
+    {
+        "type": "struct",
+        "name": "core::integer::u256",
+        "members": [
+            {
+                "name": "low",
+                "type": "core::integer::u128"
+            },
+            {
+                "name": "high",
+                "type": "core::integer::u128"
+            }
+        ]
+    },
+    {
+        "type": "enum",
+        "name": "core::bool",
+        "variants": [
+            {
+                "name": "False",
+                "type": "()"
+            },
+            {
+                "name": "True",
+                "type": "()"
+            }
+        ]
+    },
+    {
+        "type": "interface",
+        "name": "caddy_finance_contracts::interfaces::bitcoin_vault_core_interface::IBitcoinVaultCore",
+        "items": [
+            {
+                "type": "function",
+                "name": "start_cycle",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "end_cycle",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "pause",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "unpause",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "set_yield_pool",
+                "inputs": [
+                    {
+                        "name": "new_pool",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "set_treasury",
+                "inputs": [
+                    {
+                        "name": "new_treasury",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "set_trader_wallet",
+                "inputs": [
+                    {
+                        "name": "new_trader",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "deposit_collateral",
+                "inputs": [
+                    {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "request_withdrawal",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "withdraw_collateral",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "withdraw_collateral_from_failed_cycle",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "yieldWithdraw",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "get_current_cycle",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "is_active_cycle",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::bool"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "paused",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::bool"
+                    }
+                ],
+                "state_mutability": "view"
+            }
+        ]
+    },
+    {
+        "type": "impl",
+        "name": "VaultInternal",
+        "interface_name": "caddy_finance_contracts::interfaces::vault_internal_interface::IVaultInternal"
+    },
+    {
+        "type": "interface",
+        "name": "caddy_finance_contracts::interfaces::vault_internal_interface::IVaultInternal",
+        "items": [
+            {
+                "type": "function",
+                "name": "internal_set_active_cycle",
+                "inputs": [
+                    {
+                        "name": "active",
+                        "type": "core::bool"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_start_new_cycle",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_cycle_yield",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    },
+                    {
+                        "name": "yield_amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_update_cycle_collateral",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_update_cycle_debt",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_update_cycle_net_investment",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_user_cycle_collateral",
+                "inputs": [
+                    {
+                        "name": "user",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    },
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_user_collateral",
+                "inputs": [
+                    {
+                        "name": "user",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_user_weighted_collateral",
+                "inputs": [
+                    {
+                        "name": "user",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    },
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_update_total_weighted_collateral",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_add_cycle_participant",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    },
+                    {
+                        "name": "user",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_mark_cycle_failed",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    },
+                    {
+                        "name": "recovery_rate",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_update_cycle_recovery_rate",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    },
+                    {
+                        "name": "new_recovery_rate",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_deposit_and_borrow",
+                "inputs": [
+                    {
+                        "name": "collateral_amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "(core::integer::u256, core::integer::u256)"
+                    }
+                ],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_repay_debt",
+                "inputs": [
+                    {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_repay_all_debt",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_withdraw_from_vesu",
+                "inputs": [
+                    {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_withdraw_cycle_collateral",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_emergency_withdraw_collateral",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_deposit_collateral_to_vesu",
+                "inputs": [
+                    {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_harvest_yield_for_cycle",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_send_usdc",
+                "inputs": [
+                    {
+                        "name": "to",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_send_tbtc",
+                "inputs": [
+                    {
+                        "name": "to",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_send_token",
+                "inputs": [
+                    {
+                        "name": "token",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    },
+                    {
+                        "name": "to",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_swap_usdc_to_tbtc",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_swap_tbtc_to_usdc",
+                "inputs": [
+                    {
+                        "name": "tbtc_amount",
+                        "type": "core::integer::u256"
+                    },
+                    {
+                        "name": "min_usdc",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_transfer_from_caller",
+                "inputs": [
+                    {
+                        "name": "token",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_treasury",
+                "inputs": [
+                    {
+                        "name": "addr",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_trader_wallet",
+                "inputs": [
+                    {
+                        "name": "addr",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_yield_pool",
+                "inputs": [
+                    {
+                        "name": "addr",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_tbtc",
+                "inputs": [
+                    {
+                        "name": "addr",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_usdc",
+                "inputs": [
+                    {
+                        "name": "addr",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_pragma_contract",
+                "inputs": [
+                    {
+                        "name": "addr",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_avnu_router",
+                "inputs": [
+                    {
+                        "name": "addr",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_cycle_duration",
+                "inputs": [
+                    {
+                        "name": "duration",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_next_cycle_duration",
+                "inputs": [
+                    {
+                        "name": "duration",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_management_fee_bps",
+                "inputs": [
+                    {
+                        "name": "fee",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_treasury_fee_bps",
+                "inputs": [
+                    {
+                        "name": "fee",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_max_price_change_bps",
+                "inputs": [
+                    {
+                        "name": "max_change",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_max_cumulative_deviation_bps",
+                "inputs": [
+                    {
+                        "name": "max_deviation",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_emergency_repay_debt",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_participant",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    },
+                    {
+                        "name": "index",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_participants_count",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_has_withdrawal_request",
+                "inputs": [
+                    {
+                        "name": "user",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::bool"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_withdrawal_request",
+                "inputs": [
+                    {
+                        "name": "user",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    },
+                    {
+                        "name": "value",
+                        "type": "core::bool"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_cycle_withdrawal_request",
+                "inputs": [
+                    {
+                        "name": "user",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    },
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    },
+                    {
+                        "name": "value",
+                        "type": "core::bool"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_add_pending_withdrawal_cycle",
+                "inputs": [
+                    {
+                        "name": "user",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    },
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_user_collateral",
+                "inputs": [
+                    {
+                        "name": "user",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_tbtc_balance",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_usdc_balance",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_current_debt",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_vesu_collateral",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_asset_price",
+                "inputs": [
+                    {
+                        "name": "asset_id",
+                        "type": "core::felt252"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u128"
+                    }
+                ],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_check_and_pause_if_unhealthy",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_health_factor",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::integer::u32"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_pause",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_unpause",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_start_end_cycle_processing",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_complete_end_cycle_processing",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_is_end_cycle_in_progress",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::bool"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_reset_end_cycle_guard",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_reset_reentrancy_guard",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_treasury_fee_bps",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_tbtc_address",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_usdc_address",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_treasury_address",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_trader_wallet_address",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_yield_pool_address",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_vesu_pool_address",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_vesu_oracle_address",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_current_cycle",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_cycle_duration",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_next_cycle_duration",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_is_active_cycle",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::bool"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_cycle_start_time",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_cycle_total_collateral",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_cycle_yield",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_cycle_total_debt",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_cycle_total_weighted_collateral",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_cycle_failed",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::bool"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_cycle_recovery_rate",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_user_cycle_collateral",
+                "inputs": [
+                    {
+                        "name": "user",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    },
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_user_cycle_weighted_collateral",
+                "inputs": [
+                    {
+                        "name": "user",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    },
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_has_cycle_withdrawal_request",
+                "inputs": [
+                    {
+                        "name": "user",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    },
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::bool"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_cycle_withdrawal_collateral",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_cycle_withdrawal_weighted_collateral",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_set_cycle_withdrawal_yield",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    },
+                    {
+                        "name": "yield_amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_cycle_withdrawal_yield",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_pending_withdrawal_reserve",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_increase_pending_withdrawal_reserve",
+                "inputs": [
+                    {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_decrease_pending_withdrawal_reserve",
+                "inputs": [
+                    {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_cycle_reserve_withdrawn",
+                "inputs": [
+                    {
+                        "name": "cycle_id",
+                        "type": "core::integer::u64"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_management_fee_bps",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::integer::u256"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_is_paused",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::bool"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "internal_get_vault_admin",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "state_mutability": "view"
+            }
+        ]
+    },
+    {
+        "type": "impl",
+        "name": "OwnableMixinImpl",
+        "interface_name": "openzeppelin_access::ownable::interface::OwnableABI"
+    },
+    {
+        "type": "interface",
+        "name": "openzeppelin_access::ownable::interface::OwnableABI",
+        "items": [
+            {
+                "type": "function",
+                "name": "owner",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "state_mutability": "view"
+            },
+            {
+                "type": "function",
+                "name": "transfer_ownership",
+                "inputs": [
+                    {
+                        "name": "new_owner",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "renounce_ownership",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "transferOwnership",
+                "inputs": [
+                    {
+                        "name": "newOwner",
+                        "type": "core::starknet::contract_address::ContractAddress"
+                    }
+                ],
+                "outputs": [],
+                "state_mutability": "external"
+            },
+            {
+                "type": "function",
+                "name": "renounceOwnership",
+                "inputs": [],
+                "outputs": [],
+                "state_mutability": "external"
+            }
+        ]
+    },
+    {
+        "type": "impl",
+        "name": "PausableImpl",
+        "interface_name": "openzeppelin_security::interface::IPausable"
+    },
+    {
+        "type": "interface",
+        "name": "openzeppelin_security::interface::IPausable",
+        "items": [
+            {
+                "type": "function",
+                "name": "is_paused",
+                "inputs": [],
+                "outputs": [
+                    {
+                        "type": "core::bool"
+                    }
+                ],
+                "state_mutability": "view"
+            }
+        ]
+    },
+    {
+        "type": "constructor",
+        "name": "constructor",
         "inputs": [
-          {
-            "name": "amount",
-            "type": "core::integer::u256"
-          }
+            {
+                "name": "pragma_contract",
+                "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+                "name": "owner",
+                "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+                "name": "tbtc",
+                "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+                "name": "usdc",
+                "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+                "name": "treasury",
+                "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+                "name": "trader_wallet",
+                "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+                "name": "vesu_pool",
+                "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+                "name": "vesu_oracle",
+                "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+                "name": "vault_admin",
+                "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+                "name": "initial_btc_price",
+                "type": "core::integer::u128"
+            }
+        ]
+    },
+    {
+        "type": "function",
+        "name": "set_vault_admin",
+        "inputs": [
+            {
+                "name": "new_admin",
+                "type": "core::starknet::contract_address::ContractAddress"
+            }
         ],
         "outputs": [],
         "state_mutability": "external"
-      },
-      {
-        "name": "request_withdrawal",
+    },
+    {
         "type": "function",
-        "inputs": [],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "withdraw_collateral",
-        "type": "function",
-        "inputs": [],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "yieldWithdraw",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "cycle_id",
-            "type": "core::integer::u64"
-          }
-        ],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "withdrawAllYield",
-        "type": "function",
-        "inputs": [],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "set_treasury",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "new_treasury",
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "set_nostra_lp",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "new_lp",
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "set_trader_wallet",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "new_trader",
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "set_yield_pool",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "new_pool",
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "upgrade",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "new_class_hash",
-            "type": "core::starknet::class_hash::ClassHash"
-          }
-        ],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "pause",
-        "type": "function",
-        "inputs": [],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "unpause",
-        "type": "function",
-        "inputs": [],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "set_wbtc",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "wbtc_addr",
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "set_usdc",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "usdc_addr",
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "set_cycle_duration",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "new_duration",
-            "type": "core::integer::u64"
-          }
-        ],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "get_wbtc_address",
-        "type": "function",
+        "name": "get_vault_admin",
         "inputs": [],
         "outputs": [
-          {
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
+            {
+                "type": "core::starknet::contract_address::ContractAddress"
+            }
         ],
         "state_mutability": "view"
-      },
-      {
-        "name": "get_usdc_address",
+    },
+    {
         "type": "function",
-        "inputs": [],
-        "outputs": [
-          {
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "name": "get_nostra_lp_address",
-        "type": "function",
-        "inputs": [],
-        "outputs": [
-          {
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "name": "get_treasury_address",
-        "type": "function",
-        "inputs": [],
-        "outputs": [
-          {
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "name": "get_trader_wallet_address",
-        "type": "function",
-        "inputs": [],
-        "outputs": [
-          {
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "name": "get_current_cycle",
-        "type": "function",
-        "inputs": [],
-        "outputs": [
-          {
-            "type": "core::integer::u64"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "name": "get_cycle_duration",
-        "type": "function",
-        "inputs": [],
-        "outputs": [
-          {
-            "type": "core::integer::u64"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "name": "get_cycle_time_remaining",
-        "type": "function",
-        "inputs": [],
-        "outputs": [
-          {
-            "type": "core::integer::u64"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "name": "is_active_cycle",
-        "type": "function",
-        "inputs": [],
-        "outputs": [
-          {
-            "type": "core::bool"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "name": "get_yield_pool_address",
-        "type": "function",
-        "inputs": [],
-        "outputs": [
-          {
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "name": "get_user_collateral",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "user",
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "outputs": [
-          {
-            "type": "core::integer::u256"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "name": "get_user_cycle_collateral",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "user",
-            "type": "core::starknet::contract_address::ContractAddress"
-          },
-          {
-            "name": "cycle_id",
-            "type": "core::integer::u64"
-          }
-        ],
-        "outputs": [
-          {
-            "type": "core::integer::u256"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "name": "get_user_cycle_deposit_time",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "user",
-            "type": "core::starknet::contract_address::ContractAddress"
-          },
-          {
-            "name": "cycle_id",
-            "type": "core::integer::u64"
-          }
-        ],
-        "outputs": [
-          {
-            "type": "core::integer::u64"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "name": "get_cycle_total_collateral",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "cycle_id",
-            "type": "core::integer::u64"
-          }
-        ],
-        "outputs": [
-          {
-            "type": "core::integer::u256"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "name": "get_cycle_total_debt",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "cycle_id",
-            "type": "core::integer::u64"
-          }
-        ],
-        "outputs": [
-          {
-            "type": "core::integer::u256"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "name": "get_cycle_start_time",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "cycle_id",
-            "type": "core::integer::u64"
-          }
-        ],
-        "outputs": [
-          {
-            "type": "core::integer::u64"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "name": "get_user_yield_for_cycle",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "user",
-            "type": "core::starknet::contract_address::ContractAddress"
-          },
-          {
-            "name": "cycle_id",
-            "type": "core::integer::u64"
-          }
-        ],
-        "outputs": [
-          {
-            "type": "core::integer::u256"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "name": "get_user_total_yield",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "user",
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "outputs": [
-          {
-            "type": "core::integer::u256"
-          }
-        ],
-        "state_mutability": "view"
-      }
-    ]
-  },
-  {
-    "name": "OwnableMixinImpl",
-    "type": "impl",
-    "interface_name": "openzeppelin_access::ownable::interface::OwnableABI"
-  },
-  {
-    "name": "openzeppelin_access::ownable::interface::OwnableABI",
-    "type": "interface",
-    "items": [
-      {
-        "name": "owner",
-        "type": "function",
-        "inputs": [],
-        "outputs": [
-          {
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "name": "transfer_ownership",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "new_owner",
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "renounce_ownership",
-        "type": "function",
+        "name": "check_health_and_pause",
         "inputs": [],
         "outputs": [],
         "state_mutability": "external"
-      },
-      {
-        "name": "transferOwnership",
-        "type": "function",
-        "inputs": [
-          {
-            "name": "newOwner",
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "name": "renounceOwnership",
-        "type": "function",
-        "inputs": [],
-        "outputs": [],
-        "state_mutability": "external"
-      }
-    ]
-  },
-  {
-    "name": "PausableImpl",
-    "type": "impl",
-    "interface_name": "openzeppelin_security::interface::IPausable"
-  },
-  {
-    "name": "openzeppelin_security::interface::IPausable",
-    "type": "interface",
-    "items": [
-      {
-        "name": "is_paused",
-        "type": "function",
-        "inputs": [],
-        "outputs": [
-          {
-            "type": "core::bool"
-          }
-        ],
-        "state_mutability": "view"
-      }
-    ]
-  },
-  {
-    "name": "constructor",
-    "type": "constructor",
-    "inputs": [
-      {
-        "name": "owner",
-        "type": "core::starknet::contract_address::ContractAddress"
-      },
-      {
-        "name": "wbtc",
-        "type": "core::starknet::contract_address::ContractAddress"
-      },
-      {
-        "name": "usdc",
-        "type": "core::starknet::contract_address::ContractAddress"
-      },
-      {
-        "name": "nostra_lp",
-        "type": "core::starknet::contract_address::ContractAddress"
-      },
-      {
-        "name": "treasury",
-        "type": "core::starknet::contract_address::ContractAddress"
-      },
-      {
-        "name": "trader_wallet",
-        "type": "core::starknet::contract_address::ContractAddress"
-      }
-    ]
-  },
-  {
-    "kind": "struct",
-    "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CycleStarted",
-    "type": "event",
-    "members": [
-      {
-        "kind": "data",
-        "name": "cycle_id",
-        "type": "core::integer::u64"
-      },
-      {
-        "kind": "data",
-        "name": "start_time",
-        "type": "core::integer::u64"
-      }
-    ]
-  },
-  {
-    "kind": "struct",
-    "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CycleEnded",
-    "type": "event",
-    "members": [
-      {
-        "kind": "data",
-        "name": "cycle_id",
-        "type": "core::integer::u64"
-      },
-      {
-        "kind": "data",
-        "name": "total_yield",
-        "type": "core::integer::u256"
-      },
-      {
-        "kind": "data",
-        "name": "treasury_fee",
-        "type": "core::integer::u256"
-      }
-    ]
-  },
-  {
-    "kind": "struct",
-    "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::Deposited",
-    "type": "event",
-    "members": [
-      {
-        "kind": "data",
-        "name": "user",
-        "type": "core::starknet::contract_address::ContractAddress"
-      },
-      {
-        "kind": "data",
-        "name": "amount",
-        "type": "core::integer::u256"
-      },
-      {
-        "kind": "data",
-        "name": "cycle_id",
-        "type": "core::integer::u64"
-      }
-    ]
-  },
-  {
-    "kind": "struct",
-    "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::Borrowed",
-    "type": "event",
-    "members": [
-      {
-        "kind": "data",
-        "name": "user",
-        "type": "core::starknet::contract_address::ContractAddress"
-      },
-      {
-        "kind": "data",
-        "name": "amount",
-        "type": "core::integer::u256"
-      },
-      {
-        "kind": "data",
-        "name": "cycle_id",
-        "type": "core::integer::u64"
-      }
-    ]
-  },
-  {
-    "kind": "struct",
-    "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::YieldDistributed",
-    "type": "event",
-    "members": [
-      {
-        "kind": "data",
-        "name": "user",
-        "type": "core::starknet::contract_address::ContractAddress"
-      },
-      {
-        "kind": "data",
-        "name": "amount",
-        "type": "core::integer::u256"
-      },
-      {
-        "kind": "data",
-        "name": "cycle_id",
-        "type": "core::integer::u64"
-      }
-    ]
-  },
-  {
-    "kind": "struct",
-    "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::WithdrawalRequested",
-    "type": "event",
-    "members": [
-      {
-        "kind": "data",
-        "name": "user",
-        "type": "core::starknet::contract_address::ContractAddress"
-      },
-      {
-        "kind": "data",
-        "name": "cycle_id",
-        "type": "core::integer::u64"
-      }
-    ]
-  },
-  {
-    "kind": "struct",
-    "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CollateralWithdrawn",
-    "type": "event",
-    "members": [
-      {
-        "kind": "data",
-        "name": "user",
-        "type": "core::starknet::contract_address::ContractAddress"
-      },
-      {
-        "kind": "data",
-        "name": "amount",
-        "type": "core::integer::u256"
-      },
-      {
-        "kind": "data",
-        "name": "cycle_id",
-        "type": "core::integer::u64"
-      }
-    ]
-  },
-  {
-    "kind": "struct",
-    "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::TreasuryFeePaid",
-    "type": "event",
-    "members": [
-      {
-        "kind": "data",
-        "name": "amount",
-        "type": "core::integer::u256"
-      },
-      {
-        "kind": "data",
-        "name": "cycle_id",
-        "type": "core::integer::u64"
-      }
-    ]
-  },
-  {
-    "kind": "struct",
-    "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::PlatformFeePaid",
-    "type": "event",
-    "members": [
-      {
-        "kind": "data",
-        "name": "amount",
-        "type": "core::integer::u256"
-      },
-      {
-        "kind": "data",
-        "name": "cycle_id",
-        "type": "core::integer::u64"
-      }
-    ]
-  },
-  {
-    "kind": "struct",
-    "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CollateralReturned",
-    "type": "event",
-    "members": [
-      {
-        "kind": "data",
-        "name": "amount",
-        "type": "core::integer::u256"
-      },
-      {
-        "kind": "data",
-        "name": "cycle_id",
-        "type": "core::integer::u64"
-      }
-    ]
-  },
-  {
-    "kind": "struct",
-    "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::RolloverProcessed",
-    "type": "event",
-    "members": [
-      {
-        "kind": "data",
-        "name": "user",
-        "type": "core::starknet::contract_address::ContractAddress"
-      },
-      {
-        "kind": "data",
-        "name": "amount",
-        "type": "core::integer::u256"
-      },
-      {
-        "kind": "data",
-        "name": "new_cycle_id",
-        "type": "core::integer::u64"
-      }
-    ]
-  },
-  {
-    "kind": "struct",
-    "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::YieldWithdrawn",
-    "type": "event",
-    "members": [
-      {
-        "kind": "data",
-        "name": "user",
-        "type": "core::starknet::contract_address::ContractAddress"
-      },
-      {
-        "kind": "data",
-        "name": "amount",
-        "type": "core::integer::u256"
-      },
-      {
-        "kind": "data",
-        "name": "cycle_id",
-        "type": "core::integer::u64"
-      }
-    ]
-  },
-  {
-    "kind": "struct",
-    "name": "openzeppelin_security::pausable::PausableComponent::Paused",
-    "type": "event",
-    "members": [
-      {
-        "kind": "data",
-        "name": "account",
-        "type": "core::starknet::contract_address::ContractAddress"
-      }
-    ]
-  },
-  {
-    "kind": "struct",
-    "name": "openzeppelin_security::pausable::PausableComponent::Unpaused",
-    "type": "event",
-    "members": [
-      {
-        "kind": "data",
-        "name": "account",
-        "type": "core::starknet::contract_address::ContractAddress"
-      }
-    ]
-  },
-  {
-    "kind": "enum",
-    "name": "openzeppelin_security::pausable::PausableComponent::Event",
-    "type": "event",
-    "variants": [
-      {
-        "kind": "nested",
-        "name": "Paused",
-        "type": "openzeppelin_security::pausable::PausableComponent::Paused"
-      },
-      {
-        "kind": "nested",
-        "name": "Unpaused",
-        "type": "openzeppelin_security::pausable::PausableComponent::Unpaused"
-      }
-    ]
-  },
-  {
-    "kind": "struct",
-    "name": "openzeppelin_access::ownable::ownable::OwnableComponent::OwnershipTransferred",
-    "type": "event",
-    "members": [
-      {
-        "kind": "key",
-        "name": "previous_owner",
-        "type": "core::starknet::contract_address::ContractAddress"
-      },
-      {
-        "kind": "key",
-        "name": "new_owner",
-        "type": "core::starknet::contract_address::ContractAddress"
-      }
-    ]
-  },
-  {
-    "kind": "struct",
-    "name": "openzeppelin_access::ownable::ownable::OwnableComponent::OwnershipTransferStarted",
-    "type": "event",
-    "members": [
-      {
-        "kind": "key",
-        "name": "previous_owner",
-        "type": "core::starknet::contract_address::ContractAddress"
-      },
-      {
-        "kind": "key",
-        "name": "new_owner",
-        "type": "core::starknet::contract_address::ContractAddress"
-      }
-    ]
-  },
-  {
-    "kind": "enum",
-    "name": "openzeppelin_access::ownable::ownable::OwnableComponent::Event",
-    "type": "event",
-    "variants": [
-      {
-        "kind": "nested",
-        "name": "OwnershipTransferred",
-        "type": "openzeppelin_access::ownable::ownable::OwnableComponent::OwnershipTransferred"
-      },
-      {
-        "kind": "nested",
-        "name": "OwnershipTransferStarted",
-        "type": "openzeppelin_access::ownable::ownable::OwnableComponent::OwnershipTransferStarted"
-      }
-    ]
-  },
-  {
-    "kind": "struct",
-    "name": "openzeppelin_upgrades::upgradeable::UpgradeableComponent::Upgraded",
-    "type": "event",
-    "members": [
-      {
-        "kind": "data",
-        "name": "class_hash",
-        "type": "core::starknet::class_hash::ClassHash"
-      }
-    ]
-  },
-  {
-    "kind": "enum",
-    "name": "openzeppelin_upgrades::upgradeable::UpgradeableComponent::Event",
-    "type": "event",
-    "variants": [
-      {
-        "kind": "nested",
-        "name": "Upgraded",
-        "type": "openzeppelin_upgrades::upgradeable::UpgradeableComponent::Upgraded"
-      }
-    ]
-  },
-  {
-    "kind": "enum",
-    "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::Event",
-    "type": "event",
-    "variants": [
-      {
-        "kind": "nested",
-        "name": "CycleStarted",
-        "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CycleStarted"
-      },
-      {
-        "kind": "nested",
-        "name": "CycleEnded",
-        "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CycleEnded"
-      },
-      {
-        "kind": "nested",
-        "name": "Deposited",
-        "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::Deposited"
-      },
-      {
-        "kind": "nested",
-        "name": "Borrowed",
-        "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::Borrowed"
-      },
-      {
-        "kind": "nested",
-        "name": "YieldDistributed",
-        "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::YieldDistributed"
-      },
-      {
-        "kind": "nested",
-        "name": "WithdrawalRequested",
-        "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::WithdrawalRequested"
-      },
-      {
-        "kind": "nested",
-        "name": "CollateralWithdrawn",
-        "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CollateralWithdrawn"
-      },
-      {
-        "kind": "nested",
-        "name": "TreasuryFeePaid",
-        "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::TreasuryFeePaid"
-      },
-      {
-        "kind": "nested",
-        "name": "PlatformFeePaid",
-        "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::PlatformFeePaid"
-      },
-      {
-        "kind": "nested",
-        "name": "CollateralReturned",
-        "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CollateralReturned"
-      },
-      {
-        "kind": "nested",
-        "name": "RolloverProcessed",
-        "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::RolloverProcessed"
-      },
-      {
-        "kind": "nested",
-        "name": "YieldWithdrawn",
-        "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::YieldWithdrawn"
-      },
-      {
-        "kind": "flat",
-        "name": "PausableEvent",
-        "type": "openzeppelin_security::pausable::PausableComponent::Event"
-      },
-      {
-        "kind": "flat",
-        "name": "OwnableEvent",
-        "type": "openzeppelin_access::ownable::ownable::OwnableComponent::Event"
-      },
-      {
-        "kind": "flat",
-        "name": "UpgradeableEvent",
-        "type": "openzeppelin_upgrades::upgradeable::UpgradeableComponent::Event"
-      }
-    ]
-  }
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CycleStarted",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "cycle_id",
+                "type": "core::integer::u64",
+                "kind": "data"
+            },
+            {
+                "name": "start_time",
+                "type": "core::integer::u64",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CycleEnded",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "cycle_id",
+                "type": "core::integer::u64",
+                "kind": "data"
+            },
+            {
+                "name": "total_yield",
+                "type": "core::integer::u256",
+                "kind": "data"
+            },
+            {
+                "name": "treasury_fee",
+                "type": "core::integer::u256",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::Deposited",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "user",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "data"
+            },
+            {
+                "name": "amount",
+                "type": "core::integer::u256",
+                "kind": "data"
+            },
+            {
+                "name": "cycle_id",
+                "type": "core::integer::u64",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::WithdrawalRequested",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "user",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "data"
+            },
+            {
+                "name": "cycle_id",
+                "type": "core::integer::u64",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CollateralWithdrawn",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "user",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "data"
+            },
+            {
+                "name": "amount",
+                "type": "core::integer::u256",
+                "kind": "data"
+            },
+            {
+                "name": "cycle_id",
+                "type": "core::integer::u64",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::YieldWithdrawn",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "user",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "data"
+            },
+            {
+                "name": "amount",
+                "type": "core::integer::u256",
+                "kind": "data"
+            },
+            {
+                "name": "cycle_id",
+                "type": "core::integer::u64",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::PlatformFeePaid",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "amount",
+                "type": "core::integer::u256",
+                "kind": "data"
+            },
+            {
+                "name": "cycle_id",
+                "type": "core::integer::u64",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::ManagementFeePaid",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "user",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "data"
+            },
+            {
+                "name": "amount",
+                "type": "core::integer::u256",
+                "kind": "data"
+            },
+            {
+                "name": "cycle_id",
+                "type": "core::integer::u64",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::TreasuryFeePaid",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "amount",
+                "type": "core::integer::u256",
+                "kind": "data"
+            },
+            {
+                "name": "cycle_id",
+                "type": "core::integer::u64",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CollateralReturned",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "amount",
+                "type": "core::integer::u256",
+                "kind": "data"
+            },
+            {
+                "name": "cycle_id",
+                "type": "core::integer::u64",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CollateralWithdrawnFromFailedCycle",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "user",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "data"
+            },
+            {
+                "name": "amount",
+                "type": "core::integer::u256",
+                "kind": "data"
+            },
+            {
+                "name": "cycle_id",
+                "type": "core::integer::u64",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::PausedDueToHighUtilization",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "current_utilization",
+                "type": "core::integer::u256",
+                "kind": "data"
+            },
+            {
+                "name": "max_utilization",
+                "type": "core::integer::u256",
+                "kind": "data"
+            },
+            {
+                "name": "borrow_amount",
+                "type": "core::integer::u256",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::PausedDueToLowHealthFactor",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "health_factor",
+                "type": "core::integer::u32",
+                "kind": "data"
+            },
+            {
+                "name": "caller",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::YieldPoolUpdated",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "new_pool",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::TreasuryUpdated",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "new_treasury",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::TraderWalletUpdated",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "new_trader",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::VaultAdminUpdated",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "new_admin",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CycleMarkedFailed",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "cycle_id",
+                "type": "core::integer::u64",
+                "kind": "data"
+            },
+            {
+                "name": "recovery_rate",
+                "type": "core::integer::u256",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::UserCollateralUpdated",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "user",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "data"
+            },
+            {
+                "name": "old_amount",
+                "type": "core::integer::u256",
+                "kind": "data"
+            },
+            {
+                "name": "new_amount",
+                "type": "core::integer::u256",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CycleRecoveryRateUpdated",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "cycle_id",
+                "type": "core::integer::u64",
+                "kind": "key"
+            },
+            {
+                "name": "old_recovery_rate",
+                "type": "core::integer::u256",
+                "kind": "data"
+            },
+            {
+                "name": "new_recovery_rate",
+                "type": "core::integer::u256",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "openzeppelin_security::pausable::PausableComponent::Paused",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "account",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "openzeppelin_security::pausable::PausableComponent::Unpaused",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "account",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "openzeppelin_security::pausable::PausableComponent::Event",
+        "kind": "enum",
+        "variants": [
+            {
+                "name": "Paused",
+                "type": "openzeppelin_security::pausable::PausableComponent::Paused",
+                "kind": "nested"
+            },
+            {
+                "name": "Unpaused",
+                "type": "openzeppelin_security::pausable::PausableComponent::Unpaused",
+                "kind": "nested"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "openzeppelin_access::ownable::ownable::OwnableComponent::OwnershipTransferred",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "previous_owner",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "key"
+            },
+            {
+                "name": "new_owner",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "key"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "openzeppelin_access::ownable::ownable::OwnableComponent::OwnershipTransferStarted",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "previous_owner",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "key"
+            },
+            {
+                "name": "new_owner",
+                "type": "core::starknet::contract_address::ContractAddress",
+                "kind": "key"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "openzeppelin_access::ownable::ownable::OwnableComponent::Event",
+        "kind": "enum",
+        "variants": [
+            {
+                "name": "OwnershipTransferred",
+                "type": "openzeppelin_access::ownable::ownable::OwnableComponent::OwnershipTransferred",
+                "kind": "nested"
+            },
+            {
+                "name": "OwnershipTransferStarted",
+                "type": "openzeppelin_access::ownable::ownable::OwnableComponent::OwnershipTransferStarted",
+                "kind": "nested"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "openzeppelin_upgrades::upgradeable::UpgradeableComponent::Upgraded",
+        "kind": "struct",
+        "members": [
+            {
+                "name": "class_hash",
+                "type": "core::starknet::class_hash::ClassHash",
+                "kind": "data"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "openzeppelin_upgrades::upgradeable::UpgradeableComponent::Event",
+        "kind": "enum",
+        "variants": [
+            {
+                "name": "Upgraded",
+                "type": "openzeppelin_upgrades::upgradeable::UpgradeableComponent::Upgraded",
+                "kind": "nested"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::utils::reentrancy_guard::ReentrancyGuardComponent::ReentrancyGuardEntered",
+        "kind": "struct",
+        "members": []
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::utils::reentrancy_guard::ReentrancyGuardComponent::ReentrancyGuardExited",
+        "kind": "struct",
+        "members": []
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::utils::reentrancy_guard::ReentrancyGuardComponent::Event",
+        "kind": "enum",
+        "variants": [
+            {
+                "name": "ReentrancyGuardEntered",
+                "type": "caddy_finance_contracts::utils::reentrancy_guard::ReentrancyGuardComponent::ReentrancyGuardEntered",
+                "kind": "nested"
+            },
+            {
+                "name": "ReentrancyGuardExited",
+                "type": "caddy_finance_contracts::utils::reentrancy_guard::ReentrancyGuardComponent::ReentrancyGuardExited",
+                "kind": "nested"
+            }
+        ]
+    },
+    {
+        "type": "event",
+        "name": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::Event",
+        "kind": "enum",
+        "variants": [
+            {
+                "name": "CycleStarted",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CycleStarted",
+                "kind": "nested"
+            },
+            {
+                "name": "CycleEnded",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CycleEnded",
+                "kind": "nested"
+            },
+            {
+                "name": "Deposited",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::Deposited",
+                "kind": "nested"
+            },
+            {
+                "name": "WithdrawalRequested",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::WithdrawalRequested",
+                "kind": "nested"
+            },
+            {
+                "name": "CollateralWithdrawn",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CollateralWithdrawn",
+                "kind": "nested"
+            },
+            {
+                "name": "YieldWithdrawn",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::YieldWithdrawn",
+                "kind": "nested"
+            },
+            {
+                "name": "PlatformFeePaid",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::PlatformFeePaid",
+                "kind": "nested"
+            },
+            {
+                "name": "ManagementFeePaid",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::ManagementFeePaid",
+                "kind": "nested"
+            },
+            {
+                "name": "TreasuryFeePaid",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::TreasuryFeePaid",
+                "kind": "nested"
+            },
+            {
+                "name": "CollateralReturned",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CollateralReturned",
+                "kind": "nested"
+            },
+            {
+                "name": "CollateralWithdrawnFromFailedCycle",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CollateralWithdrawnFromFailedCycle",
+                "kind": "nested"
+            },
+            {
+                "name": "PausedDueToHighUtilization",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::PausedDueToHighUtilization",
+                "kind": "nested"
+            },
+            {
+                "name": "PausedDueToLowHealthFactor",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::PausedDueToLowHealthFactor",
+                "kind": "nested"
+            },
+            {
+                "name": "YieldPoolUpdated",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::YieldPoolUpdated",
+                "kind": "nested"
+            },
+            {
+                "name": "TreasuryUpdated",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::TreasuryUpdated",
+                "kind": "nested"
+            },
+            {
+                "name": "TraderWalletUpdated",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::TraderWalletUpdated",
+                "kind": "nested"
+            },
+            {
+                "name": "VaultAdminUpdated",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::VaultAdminUpdated",
+                "kind": "nested"
+            },
+            {
+                "name": "CycleMarkedFailed",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CycleMarkedFailed",
+                "kind": "nested"
+            },
+            {
+                "name": "UserCollateralUpdated",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::UserCollateralUpdated",
+                "kind": "nested"
+            },
+            {
+                "name": "CycleRecoveryRateUpdated",
+                "type": "caddy_finance_contracts::bitcoin_vault::BitcoinVault::CycleRecoveryRateUpdated",
+                "kind": "nested"
+            },
+            {
+                "name": "PausableEvent",
+                "type": "openzeppelin_security::pausable::PausableComponent::Event",
+                "kind": "flat"
+            },
+            {
+                "name": "OwnableEvent",
+                "type": "openzeppelin_access::ownable::ownable::OwnableComponent::Event",
+                "kind": "flat"
+            },
+            {
+                "name": "UpgradeableEvent",
+                "type": "openzeppelin_upgrades::upgradeable::UpgradeableComponent::Event",
+                "kind": "flat"
+            },
+            {
+                "name": "ReentrancyGuardEvent",
+                "type": "caddy_finance_contracts::utils::reentrancy_guard::ReentrancyGuardComponent::Event",
+                "kind": "flat"
+            }
+        ]
+    }
 ]
